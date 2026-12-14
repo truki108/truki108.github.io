@@ -24,6 +24,7 @@ body{
 }
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 input,textarea{font:inherit}
+[hidden]{display:none!important}
 h1,h2,h3,h4,p{margin:0}
 .app{max-width:520px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
 .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:4px 2px 0}
@@ -141,10 +142,39 @@ body.sheet-open{overflow:hidden}
 .toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-16px);z-index:60;max-width:calc(100% - 28px);display:flex;align-items:center;gap:12px;background:#2f2733;color:#fff;padding:10px 14px;border-radius:14px;font-size:12.5px;box-shadow:0 12px 30px rgba(40,20,30,.25);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast button{color:#ffb3c4;font-weight:800;white-space:nowrap}
+.banner.prep{background:#fff1f4;color:#8f3f53}
+.s-period{margin:10px 0 0;font-size:12.5px;color:#7b6870;position:relative;z-index:1}
+.inline-link{color:var(--ph);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.care-note{margin-top:13px;padding:10px 12px;border-radius:13px;background:rgba(255,255,255,.62);position:relative;z-index:1}
+.care-title{font-size:11px;font-weight:800;color:var(--ph);margin-bottom:3px;letter-spacing:.03em}
+.care-note p{font-size:12.5px;color:#5b4a53;white-space:pre-line;margin:0}
+.foot-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:12px;position:relative;z-index:1}
+.foot-row .foot-note{margin:0;flex:1}
+.link{font-size:11.5px;font-weight:800;color:#8a7580;white-space:nowrap;padding:2px}
+.sheet-secondary{width:100%;margin-top:9px}
+.section-title{font-size:10.5px;font-weight:800;color:#b08a97;letter-spacing:.12em;margin:18px 0 1px}
+.stats-overview{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.ov{background:#faf6f7;border-radius:13px;padding:10px 12px}
+.ov-label{font-size:10.5px;color:#a3939b}
+.ov-value{font-size:17px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.ov-value small{font-size:10.5px;color:#9a8790;margin-left:1px;font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:7px;height:100px;margin-top:14px;padding:0 2px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;min-width:0}
+.bar-val{font-size:10.5px;color:#7b6870;font-weight:700}
+.bar-fill{width:100%;max-width:34px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#f2a9b9,#d8455f)}
+.bar-label{font-size:9px;color:#b3a3ab;white-space:nowrap}
+.stat-phase{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #f6eef0;font-size:12.5px}
+.stat-phase:last-child{border-bottom:0}
+.stat-phase-name{flex:0 0 56px;font-weight:800;color:#5b4a53}
+.stat-phase-syms{color:#6b5a63;min-width:0}
+.care-field{margin-top:14px}
+.care-field label{display:block;font-size:12.5px;font-weight:800;margin-bottom:4px;color:#4a3b43}
+.care-field .note{margin-top:0}
 @media (max-width:360px){
   .s-title{font-size:22px}
   .stat-value{font-size:15px}
   .cell{min-height:34px;font-size:12px}
+  .bar-label{font-size:8px}
 }
 </style>
 </head>
@@ -235,6 +265,29 @@ function isoAdd(iso, n){ return isoOf(addDays(parseISO(iso), n)); }
 function clamp(n, lo, hi){ n = Number(n); if (!isFinite(n)) return lo; return Math.min(hi, Math.max(lo, n)); }
 function mean(arr){ return arr.reduce(function(a, b){ return a + b; }, 0) / arr.length; }
 
+function periodLengthFor(startISO, model){
+  var ends = (model && model.ends) || {};
+  var end = ends[startISO];
+  if (end && end >= startISO){
+    var len = dayDiff(parseISO(startISO), parseISO(end)) + 1;
+    if (len >= 1 && len <= 15) return len;
+  }
+  return (model && model.pl) || 5;
+}
+
+function periodLengthAvg(periods, ends, fallback){
+  var lens = [];
+  (periods || []).forEach(function(s){
+    var end = ends && ends[s];
+    if (!end || end < s) return;
+    var len = dayDiff(parseISO(s), parseISO(end)) + 1;
+    if (len >= 1 && len <= 15) lens.push(len);
+  });
+  var recent = lens.slice(-6);
+  if (!recent.length) return Math.round(clamp(fallback, 1, 12));
+  return Math.round(mean(recent));
+}
+
 function computeStats(periods, settings){
   var valid = [];
   (periods || []).forEach(function(p){
@@ -268,9 +321,10 @@ function computeStats(periods, settings){
   return { starts: starts, diffs: diffs, recent: recent, avg: avg, sd: sd, confidence: confidence, manual: manual };
 }
 
-function cycleStartsFor(model){
+function cycleStartsFor(model, includePredicted){
   var out = model.starts.slice();
-  if (model.cycleStart){
+  if (model.cycleStart && out.indexOf(model.cycleStart) < 0) out.push(model.cycleStart);
+  if (includePredicted && model.cycleStart){
     var base = parseISO(model.cycleStart);
     for (var k = 1; k <= 12; k++) out.push(isoOf(addDays(base, k * model.avg)));
   }
@@ -278,7 +332,8 @@ function cycleStartsFor(model){
 }
 
 function cycleInfoForDate(iso, model){
-  var starts = cycleStartsFor(model);
+  var usePredicted = model.todayISO ? iso > model.todayISO : true;
+  var starts = cycleStartsFor(model, usePredicted);
   var before = starts.filter(function(s){ return s <= iso; });
   if (!before.length) return null;
   var start = before[before.length - 1];
@@ -287,8 +342,9 @@ function cycleInfoForDate(iso, model){
   var fStart = isoAdd(ovu, -5);
   var fEnd = isoAdd(ovu, 1);
   var next = isoAdd(start, model.avg);
+  var pl = periodLengthFor(start, model);
   var phase;
-  if (day <= model.pl) phase = 'menstrual';
+  if (day <= pl) phase = 'menstrual';
   else if (iso < fStart) phase = 'follicular';
   else if (iso < ovu) phase = 'fertile';
   else if (iso === ovu) phase = 'ovulation';
@@ -309,6 +365,7 @@ function buildModel(state, todayISOStr){
     avg: stats.avg,
     pl: 5,
     luteal: 14,
+    ends: (state && state.ends) || {},
     starts: stats.starts,
     stats: stats,
     status: 'none',
@@ -318,7 +375,7 @@ function buildModel(state, todayISOStr){
   };
   if (!stats.starts.length) return model;
 
-  var pl = Math.round(clamp(settings.periodLength, 1, 12));
+  var pl = periodLengthAvg(stats.starts, model.ends, settings.periodLength);
   var luteal = Math.round(clamp(settings.luteal, 8, 18));
   luteal = Math.min(luteal, Math.max(8, stats.avg - pl - 2));
   model.pl = pl;
@@ -354,7 +411,8 @@ function buildMarks(model, todayISOStr){
   var marks = new Map();
   if (!model.starts || !model.starts.length || !model.cycleStart) return marks;
   model.starts.forEach(function(s){
-    for (var i = 0; i < model.pl; i++){
+    var pl = periodLengthFor(s, model);
+    for (var i = 0; i < pl; i++){
       var iso = isoAdd(s, i);
       if (iso <= todayISOStr) marks.set(iso, 'recorded');
     }
@@ -364,7 +422,7 @@ function buildMarks(model, todayISOStr){
       var start = isoAdd(model.cycleStart, k * model.avg);
       for (var i = 0; i < model.pl; i++){
         var iso = isoAdd(start, i);
-        if (iso > todayISOStr && !marks.has(iso)) marks.set(iso, 'predicted');
+        if (iso >= todayISOStr && !marks.has(iso)) marks.set(iso, 'predicted');
       }
       var ovu = isoAdd(start, model.avg - model.luteal);
       for (var j = -5; j <= 1; j++){
@@ -376,6 +434,78 @@ function buildMarks(model, todayISOStr){
     })(k);
   }
   return marks;
+}
+function icsEscape(s){
+  return String(s == null ? '' : s)
+    .replace(/\\/g, '\\\\')
+    .replace(/\r?\n/g, '\\n')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,');
+}
+
+function icsStampUTC(d){
+  return d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) + 'T' +
+    pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + pad2(d.getUTCSeconds()) + 'Z';
+}
+
+function foldICSLine(line){
+  var chars = Array.from(String(line));
+  var out = '';
+  var bytes = 0;
+  for (var i = 0; i < chars.length; i++){
+    var ch = chars[i];
+    var code = ch.codePointAt(0);
+    var n = code < 0x80 ? 1 : code < 0x800 ? 2 : code < 0x10000 ? 3 : 4;
+    if (bytes + n > 75){
+      out += '\r\n ';
+      bytes = 1;
+    }
+    out += ch;
+    bytes += n;
+  }
+  return out;
+}
+
+function buildICS(model, opts){
+  opts = opts || {};
+  var today = opts.today || model.todayISO;
+  var cycles = opts.cycles || 6;
+  var remindDays = opts.remindDays == null ? 2 : opts.remindDays;
+  var stamp = icsStampUTC(new Date());
+  var lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Cycle Tracker//CN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH'
+  ];
+  function pushEvent(uid, iso, summary, alarmDays){
+    lines.push('BEGIN:VEVENT');
+    lines.push('UID:' + uid + '@cycle-tracker');
+    lines.push('DTSTAMP:' + stamp);
+    lines.push('DTSTART:' + iso.replace(/-/g, '') + 'T090000');
+    lines.push('DURATION:PT30M');
+    lines.push('SUMMARY:' + icsEscape(summary));
+    lines.push('DESCRIPTION:' + icsEscape('周期小助手预测，仅供参考，不能用于避孕。'));
+    if (alarmDays > 0){
+      lines.push('BEGIN:VALARM');
+      lines.push('TRIGGER:-P' + alarmDays + 'D');
+      lines.push('ACTION:DISPLAY');
+      lines.push('DESCRIPTION:' + icsEscape('经期预计还有 ' + alarmDays + ' 天，记得提前准备'));
+      lines.push('END:VALARM');
+    }
+    lines.push('END:VEVENT');
+  }
+  if (model.starts && model.starts.length && model.cycleStart){
+    for (var k = 0; k < cycles; k++){
+      var start = isoAdd(model.cycleStart, k * model.avg);
+      var ovu = isoAdd(start, model.avg - model.luteal);
+      if (start > today) pushEvent('period-' + start.replace(/-/g, ''), start, '经期预计开始', remindDays);
+      if (ovu > today) pushEvent('ovu-' + ovu.replace(/-/g, ''), ovu, '预计排卵日', 0);
+    }
+  }
+  lines.push('END:VCALENDAR');
+  return lines.map(foldICSLine).join('\r\n') + '\r\n';
 }
 /* ===== CORE_END ===== */
 
@@ -420,6 +550,12 @@ var PHASES = {
     feel: '压力、熬夜、生病、旅行、体重变化都会让排卵推迟，月经也跟着推迟。',
     tips: ['推迟 7 天以上：验孕或看医生，别互相猜', '日历预测本来就有误差，先别慌', '别催、别问「怎么还没来」，她会更焦虑']
   },
+  due: {
+    label: '预计经期', icon: '🗓️', color: '#b0731f', soft: '#fdf0dc',
+    title: '预计今天来月经', sub: '来了就记一下，没来也正常',
+    feel: '预测日只是统计估计，提前或推后几天都很常见。',
+    tips: ['来了：点「今天来了」记录第 1 天', '没来：别催，压力、熬夜、旅行都会推迟', '推迟超过 7 天再考虑验孕或就医']
+  },
   gap: {
     label: '记录缺口', icon: '📌', color: '#6f7683', soft: '#eff0f3',
     title: '记录有缺口', sub: '距上次记录已经超过一个周期',
@@ -456,8 +592,9 @@ function todayISO(){ return isoOf(new Date()); }
 
 function normalizeState(raw){
   var st = {
-    version: 1, periods: [], logs: {},
-    settings: { periodLength: 5, luteal: 14, manualCycle: false, cycleLength: 28 }
+    version: 2, periods: [], ends: {}, logs: {},
+    care: { menstrual: '', follicular: '', fertile: '', luteal: '' },
+    settings: { periodLength: 5, luteal: 14, manualCycle: false, cycleLength: 28, remindDays: 2 }
   };
   if (!raw || typeof raw !== 'object') return st;
   var today = todayISO();
@@ -466,6 +603,18 @@ function normalizeState(raw){
     if (typeof p === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p) && p <= today) st.periods.push(p);
   });
   st.periods = Array.from(new Set(st.periods)).sort();
+
+  if (raw.ends && typeof raw.ends === 'object'){
+    Object.keys(raw.ends).forEach(function(start){
+      var end = raw.ends[start];
+      if (typeof end !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(end)) return;
+      if (st.periods.indexOf(start) < 0) return;
+      if (end < start || end > today) return;
+      if (dayDiff(parseISO(start), parseISO(end)) + 1 > 15) return;
+      st.ends[start] = end;
+    });
+  }
+
   if (raw.logs && typeof raw.logs === 'object'){
     Object.keys(raw.logs).forEach(function(k){
       if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
@@ -476,11 +625,19 @@ function normalizeState(raw){
       if (symptoms.length || note) st.logs[k] = { symptoms: symptoms, note: note };
     });
   }
+
+  if (raw.care && typeof raw.care === 'object'){
+    ['menstrual', 'follicular', 'fertile', 'luteal'].forEach(function(k){
+      if (typeof raw.care[k] === 'string') st.care[k] = raw.care[k].slice(0, 500);
+    });
+  }
+
   if (raw.settings && typeof raw.settings === 'object'){
     st.settings.periodLength = Math.round(clamp(raw.settings.periodLength || 5, 1, 12));
     st.settings.luteal = Math.round(clamp(raw.settings.luteal || 14, 8, 18));
     st.settings.manualCycle = !!raw.settings.manualCycle;
     st.settings.cycleLength = Math.round(clamp(raw.settings.cycleLength || 28, 18, 45));
+    st.settings.remindDays = Math.round(clamp(raw.settings.remindDays == null ? 2 : raw.settings.remindDays, 0, 7));
   }
   return st;
 }
@@ -550,14 +707,25 @@ function tipsHTML(list, title){
 function renderStatus(model){
   var card = $('#statusCard');
   var t = model.todayISO;
-  var phaseKey = model.phase;
-  if (model.status === 'gap') phaseKey = 'gap';
-  else if (model.status === 'late' && phaseKey !== 'menstrual') phaseKey = 'late';
+  var hasData = model.starts.length > 0;
+  var phaseKey = 'none';
+  var info = null;
+  var daysToNext = 0;
+
+  if (hasData){
+    info = model.today || cycleInfoForDate(t, model);
+    daysToNext = dayDiff(parseISO(t), parseISO(model.nextStart));
+    phaseKey = model.phase;
+    if (model.status === 'gap') phaseKey = 'gap';
+    else if (model.status === 'late') phaseKey = 'late';
+    else if (model.status === 'normal' && daysToNext === 0) phaseKey = 'due';
+  }
+
   var meta = PHASES[phaseKey] || PHASES.unknown;
   card.style.setProperty('--ph', meta.color);
   card.style.setProperty('--ph-soft', meta.soft);
 
-  if (!model.starts.length){
+  if (!hasData){
     card.innerHTML =
       '<div class="s-head"><span class="phase-chip">🌷 开始使用</span></div>' +
       '<h1 class="s-title">先记下最近一次月经第 1 天</h1>' +
@@ -574,12 +742,13 @@ function renderStatus(model){
     return;
   }
 
-  var info = model.today || cycleInfoForDate(t, model);
-  var daysToNext = dayDiff(parseISO(t), parseISO(model.nextStart));
-  var dayChip = model.status === 'gap' ? '记录缺口' : '第 ' + (info ? info.day : model.dayOfCycle) + ' 天';
+  var dayChip = model.status === 'gap' ? '记录缺口'
+    : (phaseKey === 'due' ? '预计今天' : '第 ' + (info ? info.day : model.dayOfCycle) + ' 天');
   var nextText, banner = '', tipsTitle = '这几天你可以做';
 
-  if (model.status === 'late'){
+  if (phaseKey === 'due'){
+    nextText = '今天就是预计的日子 · 来了就记录一下';
+  } else if (model.status === 'late'){
     nextText = '原本预计 ' + fmt(model.nextStart) + ' 来月经';
     banner = '<div class="banner">⏳ 已推迟 <b>' + model.lateDays + '</b> 天。压力、熬夜、生病都会让周期波动，先别慌。</div>';
     tipsTitle = '现在可以做';
@@ -590,6 +759,10 @@ function renderStatus(model){
     tipsTitle = '建议';
   } else {
     nextText = '距离下次月经还有 <b>' + Math.max(0, daysToNext) + '</b> 天 · 预计 ' + fmt(model.nextStart);
+    var remindDays = store.settings.remindDays == null ? 2 : store.settings.remindDays;
+    if (daysToNext > 0 && daysToNext <= remindDays){
+      banner = '<div class="banner prep">🎒 预计 <b>' + daysToNext + '</b> 天后开始。可以提前备好卫生巾、暖宝宝，把这几天的安排放轻一点。</div>';
+    }
   }
 
   var firstLabel = '距下次月经', firstValue = Math.max(0, daysToNext) + '<small> 天</small>';
@@ -599,12 +772,34 @@ function renderStatus(model){
     firstValue = dayDiff(parseISO(model.lastStart), parseISO(t)) + '<small> 天</small>';
   }
 
+  var periodLine = '';
+  if (model.phase === 'menstrual' && info){
+    var plNow = periodLengthFor(info.start, model);
+    var left = plNow - info.day;
+    var endGuess = isoAdd(info.start, plNow - 1);
+    periodLine = '<p class="s-period">经期第 ' + info.day + ' 天 · ' +
+      (left > 0 ? '预计 ' + fmt(endGuess) + ' 结束，还有 ' + left + ' 天' : '预计今天结束') +
+      ' · <button class="inline-link" data-act="open-day" data-iso="' + t + '">记录结束日</button></p>';
+  }
+
+  var careKey = phaseKey;
+  if (careKey === 'late' || careKey === 'due') careKey = 'luteal';
+  if (careKey === 'ovulation') careKey = 'fertile';
+  var careText = (careKey && store.care && store.care[careKey]) ? String(store.care[careKey]).trim() : '';
+  var careHTML = careText ? '<div class="care-note"><div class="care-title">📝 你的备忘</div><p>' + escapeHtml(careText) + '</p></div>' : '';
+  var quick = '';
+  if (phaseKey === 'due' || model.status === 'late'){
+    quick = '<div class="btn-row" style="margin-top:13px"><button class="primary" data-act="record-today">今天来了，记录第 1 天</button></div>';
+  }
+
   var out = '';
   out += '<div class="s-head"><span class="phase-chip">' + meta.icon + ' ' + meta.label + '</span><span class="day-chip">' + dayChip + '</span></div>';
   out += '<h1 class="s-title">' + meta.title + '</h1>';
   out += '<p class="s-sub">' + meta.sub + '</p>';
   out += '<p class="s-count">' + nextText + '</p>';
+  out += periodLine;
   out += banner;
+  out += quick;
   out += timelineHTML(model);
   out += '<div class="stat-row">' +
     '<div class="stat"><div class="stat-label">' + firstLabel + '</div><div class="stat-value">' + firstValue + '</div></div>' +
@@ -612,8 +807,9 @@ function renderStatus(model){
     '<div class="stat"><div class="stat-label">平均周期</div><div class="stat-value">' + model.avg + '<small> 天</small></div></div>' +
   '</div>';
   if (meta.feel) out += '<p class="s-feel">可能的状态：' + meta.feel + '</p>';
+  out += careHTML;
   out += tipsHTML(meta.tips, tipsTitle);
-  out += '<p class="foot-note">' + confidenceText(model) + '</p>';
+  out += '<div class="foot-row"><p class="foot-note">' + confidenceText(model) + '</p><button class="link" data-act="open-stats">统计 ›</button></div>';
   card.innerHTML = out;
 }
 
@@ -741,6 +937,7 @@ function closeSheet(){
     if (!sheet.classList.contains('open')) sheet.innerHTML = '';
   }, 320);
   renderTodayLog();
+  renderStatus(buildModel(store, todayISO()));
 }
 
 function openDaySheet(iso){
@@ -749,6 +946,8 @@ function openDaySheet(iso){
   var model = buildModel(store, today);
   var info = cycleInfoForDate(iso, model);
   var isStart = store.periods.indexOf(iso) >= 0;
+  var pStart = periodStartForDate(iso);
+  var endForStart = pStart ? store.ends[pStart] : null;
   var log = store.logs[iso] || { symptoms: [], note: '' };
   var d = parseISO(iso);
   var meta = PHASES[info ? info.phase : 'unknown'] || PHASES.unknown;
@@ -756,6 +955,11 @@ function openDaySheet(iso){
   var head = fmtFull(iso) + ' · 周' + WEEK[d.getDay()];
   var sub = info ? '周期第 ' + info.day + ' 天 · ' + meta.label : '还没有足够的记录';
   var btnLabel = isStart ? '取消这一天的月经标记' : '标记为月经第 1 天';
+  var secondary = '';
+  if (pStart && iso > pStart){
+    secondary = '<button class="ghost sheet-secondary" data-act="toggle-end" data-iso="' + iso + '">' +
+      (endForStart === iso ? '取消「经期结束」标记' : '记录为这次月经的结束日') + '</button>';
+  }
   var html = '<div class="sheet-head">' +
       '<div><div class="sheet-date">' + head + '</div><div class="sheet-sub">' + sub + '</div></div>' +
       '<button class="icon-btn" data-act="close-sheet" aria-label="关闭">✕</button>' +
@@ -764,8 +968,11 @@ function openDaySheet(iso){
       '<input type="date" id="sheetDate" value="' + iso + '" max="' + today + '"></div>' +
     '<div class="chips sheet-chips">' + chipsHTML(log.symptoms, iso) + '</div>' +
     '<textarea id="sheetNote" class="note" data-iso="' + iso + '" rows="3" maxlength="2000" placeholder="她的状态、心情，或者你做了什么…">' + escapeHtml(log.note || '') + '</textarea>' +
-    '<div class="sheet-actions"><button class="primary' + (future ? ' is-disabled' : '') + '" data-act="toggle-period" data-iso="' + iso + '"' + (future ? ' disabled' : '') + '>' + btnLabel + '</button></div>' +
-    '<p class="hint">' + (future ? '未来的日期不能记录。' : (isStart ? '这天是月经第 1 天。' : '按见红的第一天记录。')) + ' 改动会自动保存。</p>';
+    '<div class="sheet-actions"><button class="primary' + (future ? ' is-disabled' : '') + '" data-act="toggle-period" data-iso="' + iso + '"' + (future ? ' disabled' : '') + '>' + btnLabel + '</button>' +
+      secondary +
+    '</div>' +
+    '<p class="hint">' + (future ? '未来的日期不能记录。' : (isStart ? '这天是月经第 1 天。' : '按见红的第一天记录。')) +
+      (pStart && !isStart ? ' 也可以顺便记下这次哪天结束，下次预测会更准。' : '') + ' 改动会自动保存。</p>';
 
   showSheet(html);
 
@@ -791,14 +998,19 @@ function openSettings(){
     '</div>' +
     '<div class="form-row"><label for="setPl">经期天数</label><div class="num-wrap"><input id="setPl" type="number" inputmode="numeric" min="1" max="12" value="' + s.periodLength + '"><span>天</span></div></div>' +
     '<div class="form-row"><label for="setLu">黄体期长度</label><div class="num-wrap"><input id="setLu" type="number" inputmode="numeric" min="8" max="18" value="' + s.luteal + '"><span>天</span></div></div>' +
-    '<p class="hint">排卵日 = 下次月经预计日 − 黄体期。多数人是 12–16 天，不确定就保持 14。</p>' +
+    '<p class="hint">「经期天数」是没记结束日时的估算值；记了结束日会优先用实际长度。排卵日 = 下次月经预计日 − 黄体期，多数人 12–16 天，不确定就保持 14。</p>' +
     '<label class="check-row"><input type="checkbox" id="setManual"' + (s.manualCycle ? ' checked' : '') + '> 手动指定周期长度</label>' +
     '<div class="form-row" id="manualRow"' + (s.manualCycle ? '' : ' hidden') + '><label for="setCl">周期长度</label><div class="num-wrap"><input id="setCl" type="number" inputmode="numeric" min="18" max="45" value="' + s.cycleLength + '"><span>天</span></div></div>' +
     '<p class="hint">默认用最近几个周期的平均值，更贴合她的实际情况。</p>' +
+    '<div class="section-title">提醒与备忘</div>' +
+    '<div class="form-row"><label for="setRemind">经前提醒</label><div class="num-wrap"><input id="setRemind" type="number" inputmode="numeric" min="0" max="7" value="' + s.remindDays + '"><span>天</span></div></div>' +
+    '<p class="hint">提前 N 天在首页提示准备，设为 0 关闭。</p>' +
+    '<div class="form-row"><label>照顾备忘</label><button class="ghost sm" data-act="open-care">编辑</button></div>' +
+    '<p class="hint">按阶段记下她喜欢的方式、要买的东西；首页会显示当前阶段的备忘。</p>' +
     '<hr class="hr">' +
-    '<div class="btn-row"><button class="ghost" data-act="export">导出备份</button><button class="ghost" data-act="import">导入备份</button><button class="ghost danger" data-act="reset">清空数据</button></div>' +
+    '<div class="btn-row"><button class="ghost" data-act="export">导出备份</button><button class="ghost" data-act="import">导入备份</button><button class="ghost" data-act="export-ics">导出到日历</button><button class="ghost danger" data-act="reset">清空数据</button></div>' +
     '<input type="file" id="importFile" accept=".json,application/json" hidden>' +
-    '<p class="hint">换手机、清缓存前先导出；导入会覆盖当前数据。</p>'
+    '<p class="hint">换手机、清缓存前先导出；导入会覆盖当前数据。「导出到日历」会生成 .ics 文件，用系统日历打开就能收到提醒；共用日历时注意隐私。</p>'
   );
 
   var pl = $('#setPl');
@@ -826,13 +1038,133 @@ function openSettings(){
     cl.value = store.settings.cycleLength;
     saveStore(); renderAll();
   });
+  var rm = $('#setRemind');
+  if (rm) rm.addEventListener('change', function(){
+    store.settings.remindDays = Math.round(clamp(rm.value, 0, 7));
+    rm.value = store.settings.remindDays;
+    saveStore(); renderAll();
+  });
   var file = $('#importFile');
   if (file) file.addEventListener('change', handleImport);
 }
 
+function openCare(){
+  var c = store.care;
+  var fields = [
+    ['menstrual', '月经期', '她常用的卫生巾牌子/尺寸、能不能吃止痛药、爱喝什么热饮、暖宝宝放哪'],
+    ['follicular', '卵泡期', '想约她做的事、最近想聊的话题、她提过想去的地方'],
+    ['fertile', '易孕期', '避孕方式确认；备孕的话要记的事'],
+    ['luteal', '黄体期', '她爱吃的零食、经前容易累的时间、这几天别安排的事']
+  ];
+  var html = '<div class="sheet-head">' +
+      '<div><div class="sheet-date">照顾备忘</div><div class="sheet-sub">只保存在本机，首页会显示当前阶段的备忘</div></div>' +
+      '<button class="icon-btn" data-act="close-sheet" aria-label="关闭">✕</button>' +
+    '</div>' +
+    '<p class="hint" style="margin-top:2px">写你用得上的，留空就不显示。</p>';
+  fields.forEach(function(f){
+    html += '<div class="care-field"><label for="care-' + f[0] + '">' + f[1] + '</label>' +
+      '<textarea class="note" id="care-' + f[0] + '" rows="2" maxlength="500" placeholder="' + f[2] + '">' + escapeHtml(c[f[0]] || '') + '</textarea></div>';
+  });
+  showSheet(html);
+  fields.forEach(function(f){
+    var el = $('#care-' + f[0]);
+    if (!el) return;
+    el.addEventListener('input', function(){
+      store.care[f[0]] = el.value.slice(0, 500);
+      saveStore();
+    });
+  });
+}
+
+function openStats(){
+  var t = todayISO();
+  var model = buildModel(store, t);
+  var starts = model.starts;
+  var pairs = [];
+  for (var i = 1; i < starts.length; i++){
+    var len = dayDiff(parseISO(starts[i - 1]), parseISO(starts[i]));
+    if (len >= 15 && len <= 60) pairs.push({ len: len, end: starts[i] });
+  }
+  var recent = pairs.slice(-6);
+  var lens = recent.map(function(p){ return p.len; });
+  var avgAll = lens.length ? Math.round(mean(lens)) : null;
+  var minLen = lens.length ? Math.min.apply(null, lens) : null;
+  var maxLen = lens.length ? Math.max.apply(null, lens) : null;
+  var logDays = Object.keys(store.logs).length;
+  var endsCount = Object.keys(store.ends).length;
+  var avgPl = periodLengthAvg(starts, store.ends, store.settings.periodLength);
+
+  var phaseNames = { menstrual: '月经期', follicular: '卵泡期', fertile: '易孕期', luteal: '黄体期' };
+  var counts = {};
+  Object.keys(store.logs).forEach(function(iso){
+    var log = store.logs[iso];
+    if (!log || !log.symptoms || !log.symptoms.length) return;
+    var info = cycleInfoForDate(iso, model);
+    if (!info) return;
+    var ph = info.phase === 'ovulation' ? 'fertile' : info.phase;
+    if (!phaseNames[ph]) return;
+    if (!counts[ph]) counts[ph] = {};
+    log.symptoms.forEach(function(s){ counts[ph][s] = (counts[ph][s] || 0) + 1; });
+  });
+
+  function ov(label, value){
+    return '<div class="ov"><div class="ov-label">' + label + '</div><div class="ov-value">' + value + '</div></div>';
+  }
+
+  var html = '<div class="sheet-head">' +
+    '<div><div class="sheet-date">统计</div><div class="sheet-sub">记录得越多，越能看出她的规律</div></div>' +
+    '<button class="icon-btn" data-act="close-sheet" aria-label="关闭">✕</button>' +
+  '</div>';
+
+  html += '<div class="stats-overview">' +
+    ov('已记录月经', starts.length + '<small> 次</small>') +
+    ov('平均周期', (avgAll ? avgAll + '<small> 天</small>' : '—')) +
+    ov('最短 / 最长', (lens.length ? minLen + ' / ' + maxLen + '<small> 天</small>' : '—')) +
+    ov('记录天数', logDays + '<small> 天</small>') +
+  '</div>';
+
+  if (recent.length){
+    var maxBar = Math.max.apply(null, lens);
+    var minBar = Math.min.apply(null, lens);
+    html += '<div class="section-title">最近 ' + recent.length + ' 个周期</div><div class="bars">';
+    recent.forEach(function(p){
+      var h = 18 + Math.round((p.len - minBar) / Math.max(1, maxBar - minBar) * 34);
+      html += '<div class="bar"><div class="bar-val">' + p.len + '</div>' +
+        '<div class="bar-fill" style="height:' + h + 'px"></div>' +
+        '<div class="bar-label">' + fmtShort(p.end) + '</div></div>';
+    });
+    html += '</div>';
+  } else {
+    html += '<p class="hint">至少记录 2 次月经，才能看到周期趋势。</p>';
+  }
+
+  html += '<div class="section-title">症状规律</div>';
+  var order = ['menstrual', 'follicular', 'fertile', 'luteal'];
+  var hasSymptomData = false;
+  order.forEach(function(ph){
+    if (!counts[ph]) return;
+    hasSymptomData = true;
+    var entries = Object.keys(counts[ph]).sort(function(a, b){ return counts[ph][b] - counts[ph][a]; }).slice(0, 3);
+    html += '<div class="stat-phase"><span class="stat-phase-name">' + phaseNames[ph] + '</span>' +
+      '<span class="stat-phase-syms">' + entries.map(function(s){ return s + ' ×' + counts[ph][s]; }).join(' · ') + '</span></div>';
+  });
+  if (hasSymptomData){
+    html += '<p class="hint">按当前周期参数推算的阶段汇总，只是记录，不是诊断。</p>';
+  } else {
+    html += '<p class="hint">还没有症状记录。在首页或日历里点选症状后，这里会按阶段汇总。</p>';
+  }
+
+  if (endsCount){
+    html += '<p class="hint">已记录 ' + endsCount + ' 次经期结束日，平均经期 ' + avgPl + ' 天。</p>';
+  }
+  if (!starts.length){
+    html += '<p class="hint">先记录月经第 1 天，统计才有内容。</p>';
+  }
+  showSheet(html);
+}
+
 function openInfo(){
-  showSheet(
-    '<div class="sheet-head">' +
+  showSheet(    '<div class="sheet-head">' +
       '<div><div class="sheet-date">说明</div><div class="sheet-sub">预测怎么来的，以及它的边界</div></div>' +
       '<button class="icon-btn" data-act="close-sheet" aria-label="关闭">✕</button>' +
     '</div>' +
@@ -840,9 +1172,11 @@ function openInfo(){
       '<h4>每天 10 秒</h4>' +
       '<p>打开就是今天的状态：周期第几天、哪个阶段、离下次月经还有几天。点日历上任意一天，可以补记月经、写症状和心情。</p>' +
       '<h4>记录什么</h4>' +
-      '<p>只要记每次月经的<b>第 1 天</b>（见红那天）。经期几天、周期多长，都会自动算。</p>' +
+      '<p>记每次月经的<b>第 1 天</b>（见红那天）就够了。想更准一点，可以在经期最后一天点「记录结束日」，之后会优先用实际经期长度。</p>' +
       '<h4>预测怎么算</h4>' +
       '<p>周期长度 = 最近几个周期的平均值；下次月经 = 最近一次开始 + 平均周期；排卵日 = 下次月经预计日 − 黄体期（默认 14 天）；易孕期 = 排卵日前 5 天到后 1 天。</p>' +
+      '<h4>提醒与备忘</h4>' +
+      '<p>经前 N 天（默认 2 天）首页会提示准备；设置里可以按阶段写「照顾备忘」；还能导出 .ics 日历文件，用系统日历提前提醒。</p>' +
       '<h4>为什么会有误差</h4>' +
       '<p>这是日历推算法，不是测量。压力、熬夜、生病、旅行、体重变化都可能让排卵推迟，周期就会跟着变。记录少于 3 个周期时，页面会标「置信度较低」。</p>' +
       '<h4>不能用来避孕</h4>' +
@@ -851,6 +1185,7 @@ function openInfo(){
       '<p>推迟超过 7 天（尤其有性生活时）、经期超过 7 天、剧痛、大量出血、周期长期短于 21 天或长于 35 天，都建议就医，而不是继续猜。</p>' +
       '<h4>隐私</h4>' +
       '<p>数据只保存在这个浏览器的 localStorage 里，不会上传到任何服务器。清缓存、换浏览器会丢，请在设置里定期「导出备份」。</p>' +
+      '<p>如果导出到系统日历，事件会写进日历；和家人共用日历时先考虑一下。</p>' +
       '<h4>关于她</h4>' +
       '<p>这是估算工具，不是监控。用之前最好和她说一声，她的感受永远比算法准。</p>' +
     '</div>'
@@ -858,6 +1193,28 @@ function openInfo(){
 }
 
 /* ---------- 操作 ---------- */
+function periodStartForDate(iso){
+  var candidates = store.periods.filter(function(s){ return s <= iso; });
+  if (!candidates.length) return null;
+  var start = candidates[candidates.length - 1];
+  var d = dayDiff(parseISO(start), parseISO(iso));
+  return d >= 0 && d <= 14 ? start : null;
+}
+
+function togglePeriodEnd(startISO, endISO){
+  var before = Object.assign({}, store.ends);
+  var had = store.ends[startISO] === endISO;
+  if (had) delete store.ends[startISO];
+  else store.ends[startISO] = endISO;
+  saveStore();
+  renderAll();
+  toast(had ? '已取消经期结束标记' : '已记录 ' + fmt(endISO) + ' 为经期结束日', function(){
+    store.ends = before;
+    saveStore();
+    renderAll();
+  });
+}
+
 function addPeriod(iso){
   if (iso > todayISO()){ toast('不能记录未来的日期'); return; }
   if (store.periods.indexOf(iso) >= 0){ toast('这天已经记过了'); return; }
@@ -874,11 +1231,14 @@ function addPeriod(iso){
 }
 function removePeriod(iso){
   var before = store.periods.slice();
+  var beforeEnds = Object.assign({}, store.ends);
   store.periods = store.periods.filter(function(p){ return p !== iso; });
+  delete store.ends[iso];
   saveStore();
   renderAll();
   toast('已删除 ' + fmt(iso) + ' 的记录', function(){
     store.periods = before;
+    store.ends = beforeEnds;
     saveStore();
     renderAll();
   });
@@ -911,10 +1271,12 @@ function toast(msg, undo){
 function exportData(){
   var payload = {
     app: 'cycle-tracker',
-    version: 1,
+    version: 2,
     exportedAt: new Date().toISOString(),
     periods: store.periods,
+    ends: store.ends,
     logs: store.logs,
+    care: store.care,
     settings: store.settings
   };
   var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -926,6 +1288,23 @@ function exportData(){
   a.click();
   a.remove();
   setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+}
+
+function exportICS(){
+  var t = todayISO();
+  var model = buildModel(store, t);
+  if (!model.starts.length){ toast('先记一次月经再导出'); return; }
+  var text = buildICS(model, { today: t, cycles: 6, remindDays: store.settings.remindDays });
+  var blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'cycle-calendar-' + t + '.ics';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  toast('已生成日历文件，用系统日历打开');
 }
 
 function handleImport(e){
@@ -1002,7 +1381,16 @@ function onClick(e){
     openDaySheet(iso);
   }
   else if (act === 'del-period') removePeriod(el.getAttribute('data-iso'));
+  else if (act === 'toggle-end'){
+    var eiso = el.getAttribute('data-iso');
+    var estart = periodStartForDate(eiso);
+    if (estart) togglePeriodEnd(estart, eiso);
+    openDaySheet(eiso);
+  }
+  else if (act === 'open-care') openCare();
+  else if (act === 'open-stats') openStats();
   else if (act === 'export') exportData();
+  else if (act === 'export-ics') exportICS();
   else if (act === 'import'){ var f = $('#importFile'); if (f) f.click(); }
   else if (act === 'reset') resetData();
 }
