@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf8f7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="周期小助手">
+<meta name="description" content="记录并预测女朋友的生理周期：今天第几天、什么阶段、离下次月经还有多久。数据只存在本机。">
+<title>周期小助手 · 生理周期记录</title>
+<link rel="apple-touch-icon" sizes="180x180" href="icon.png">
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;
+  background:radial-gradient(900px 480px at 50% -170px,#fbe7ee 0%,rgba(251,231,238,0) 62%),#fbf8f7;
+  color:#2f2733;line-height:1.55;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input,textarea{font:inherit}
+h1,h2,h3,h4,p{margin:0}
+.app{max-width:520px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:4px 2px 0}
+.eyebrow{font-size:10.5px;letter-spacing:.16em;color:#b08a97;font-weight:600}
+.date-line{font-size:20px;font-weight:800;letter-spacing:-.01em;margin-top:3px}
+.top-actions{display:flex;gap:8px;flex:0 0 auto}
+.icon-btn{width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(80,50,60,.08);display:grid;place-items:center;color:#7c6b74;font-size:15px;border:1px solid rgba(255,255,255,.9)}
+.card{background:#fff;border-radius:22px;padding:16px;margin-top:14px;box-shadow:0 10px 28px -18px rgba(64,40,56,.3),0 1px 2px rgba(64,40,56,.05);border:1px solid rgba(255,255,255,.8)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.card-head h2{font-size:14.5px;font-weight:800;letter-spacing:.01em}
+.status-card{
+  --ph:#d94f6c;--ph-soft:#fbe7ec;
+  position:relative;overflow:hidden;margin-top:16px;padding:18px;border-radius:26px;
+  background:linear-gradient(158deg,var(--ph-soft) 0%,#fff 64%);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 18px 40px -24px rgba(120,60,80,.55),0 2px 6px rgba(80,50,60,.04);
+}
+.status-card::after{content:"";position:absolute;width:200px;height:200px;right:-78px;top:-96px;border-radius:50%;background:var(--ph-soft);opacity:.9;pointer-events:none}
+.s-head{display:flex;align-items:center;gap:8px;position:relative;z-index:1;flex-wrap:wrap}
+.phase-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.8);color:var(--ph);font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:999px}
+.day-chip{font-size:12px;color:#8a7580;background:rgba(255,255,255,.62);padding:5px 10px;border-radius:999px;font-weight:600}
+.s-title{font-size:25px;line-height:1.22;margin:13px 0 4px;font-weight:800;letter-spacing:-.02em;position:relative;z-index:1}
+.s-sub{margin:0;color:#6b5a63;font-size:13.5px;position:relative;z-index:1}
+.s-count{margin:12px 0 0;font-size:13.5px;color:#4a3b43;position:relative;z-index:1}
+.s-count b{font-size:18px;color:var(--ph);font-variant-numeric:tabular-nums}
+.banner{margin-top:12px;padding:10px 12px;border-radius:13px;background:#fff3df;color:#8a5410;font-size:12.5px;line-height:1.5;position:relative;z-index:1}
+.banner b{font-size:15px}
+.banner.gray{background:#f0eff3;color:#5b5866}
+.timeline{margin-top:16px;position:relative;z-index:1}
+.tl-track{position:relative;height:10px;border-radius:999px;background:#f1e9ec}
+.tl-seg{position:absolute;top:0;height:10px}
+.tl-seg.first{border-radius:999px 0 0 999px}
+.tl-seg.last{border-radius:0 999px 999px 0}
+.seg-menstrual{background:#e9778f}
+.seg-follicular{background:#7fc9bd}
+.seg-fertile{background:#edb45f}
+.seg-luteal{background:#a996e0}
+.tl-today{position:absolute;top:-4px;width:3px;height:18px;border-radius:2px;background:#2f2733;transform:translateX(-50%);box-shadow:0 0 0 3px rgba(255,255,255,.92)}
+.tl-legend{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#9a8790;margin-top:7px}
+.tl-legend span:last-child{text-align:right}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.74);border-radius:14px;padding:9px 10px;min-width:0}
+.stat-label{font-size:10.5px;color:#9a8790;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-value{font-size:17px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stat-value small{font-size:10.5px;font-weight:600;color:#9a8790;margin-left:1px}
+.s-feel{font-size:12.5px;color:#6f5c66;background:rgba(255,255,255,.58);border-radius:12px;padding:8px 11px;margin:13px 0 0;position:relative;z-index:1;line-height:1.5}
+.tips{margin-top:13px;border-top:1px dashed rgba(0,0,0,.07);padding-top:11px;position:relative;z-index:1}
+.tips-title{font-size:11.5px;font-weight:800;color:var(--ph);margin-bottom:5px;letter-spacing:.04em}
+.tips ul{margin:0;padding-left:17px;color:#5b4a53;font-size:12.5px}
+.tips li{margin:3px 0}
+.foot-note{font-size:10.5px;color:#a3939b;margin:12px 0 0;position:relative;z-index:1;line-height:1.5}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap}
+.btn-row .primary{flex:1;width:auto;min-width:130px}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:13px 18px;border-radius:15px;background:linear-gradient(135deg,#ee6f8a,#d8455f);color:#fff;font-weight:800;font-size:15px;box-shadow:0 10px 22px -12px rgba(216,69,95,.9)}
+.primary:disabled,.primary.is-disabled{opacity:.45;box-shadow:none}
+.ghost{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border-radius:13px;background:#fff;border:1px solid #ece1e5;color:#5b4a53;font-weight:700;font-size:13.5px}
+.ghost.sm{padding:7px 12px;font-size:12.5px;border-radius:11px}
+.ghost.danger{color:#c23a52;border-color:#f3cdd6}
+.month-nav{display:flex;align-items:center;gap:2px;font-size:12.5px;color:#5b4a53;font-variant-numeric:tabular-nums;font-weight:700}
+.nav-btn{width:28px;height:28px;border-radius:50%;background:#faf5f6;color:#7c6b74;display:grid;place-items:center;font-size:16px;line-height:1}
+.weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:10.5px;color:#a3939b;text-align:center;margin-bottom:5px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cell{position:relative;aspect-ratio:1/1;min-height:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:13px;font-size:13px;font-variant-numeric:tabular-nums;color:#3b3038;border:1px solid transparent;line-height:1}
+.cell.out{opacity:.3}
+.cell.recorded{background:#f9d9e1;color:#b23450;font-weight:800}
+.cell.predicted{background:#fdf1f4;color:#c27288;border:1px dashed #f0c2ce}
+.cell.fertile{background:#e8f6f3;color:#227a6e;font-weight:600}
+.cell.ovu{background:#fdf0db;color:#a2650f;font-weight:800}
+.cell.today{box-shadow:inset 0 0 0 2px #2f2733}
+.cell .dot{width:4px;height:4px;border-radius:50%;background:currentColor;margin-top:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 13px;margin-top:12px;font-size:11px;color:#8f7d86}
+.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block;flex:0 0 auto}
+.sw.rec{background:#f9d9e1;box-shadow:inset 0 0 0 1px #f0b9c6}
+.sw.pred{background:#fdf1f4;box-shadow:inset 0 0 0 1px #f0c2ce}
+.sw.fert{background:#e8f6f3;box-shadow:inset 0 0 0 1px #b8e2da}
+.sw.ovu{background:#fdf0db;box-shadow:inset 0 0 0 1px #f2d5a6}
+.sw.today{background:#fff;box-shadow:inset 0 0 0 2px #2f2733}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{padding:7px 12px;border-radius:999px;background:#faf5f6;border:1px solid transparent;font-size:12.5px;color:#6b5a63;line-height:1.3}
+.chip.on{background:#fde3ea;border-color:#f6c6d2;color:#b23450;font-weight:800}
+textarea.note{width:100%;margin-top:11px;padding:11px 12px;border-radius:14px;border:1px solid #eee2e6;background:#fdfafb;font-size:14px;color:#2f2733;resize:vertical;min-height:64px;line-height:1.5}
+textarea.note:focus{outline:none;border-color:#f0b9c7;background:#fff}
+.save-state{font-size:11px;color:#b6a4ac;height:14px}
+.period-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #f6eef0}
+.period-row:last-child{border-bottom:none}
+.period-date{font-size:13.5px;font-weight:700}
+.period-meta{font-size:11px;color:#a3939b;margin-top:1px}
+.del{width:30px;height:30px;border-radius:50%;color:#c9b6be;background:#faf5f6;display:grid;place-items:center;font-size:11px;flex:0 0 auto}
+.hint{font-size:11px;color:#a3939b;line-height:1.55;margin:10px 0 0}
+.empty-line{color:#a3939b;font-size:12.5px;margin:2px 0 0}
+.foot{padding:22px 10px 6px;text-align:center;font-size:10.5px;color:#b3a3ab;line-height:1.6}
+.mask{position:fixed;inset:0;background:rgba(38,26,34,.34);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:20}
+.mask.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:520px;margin:0 auto;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:24px 24px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(112%);transition:transform .3s cubic-bezier(.32,.72,0,1);box-shadow:0 -12px 42px rgba(50,30,40,.2)}
+.sheet.open{transform:translateY(0)}
+body.sheet-open{overflow:hidden}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
+.sheet-date{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.sheet-sub{font-size:12px;color:#9a8790;margin-top:2px}
+.form-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #f4eaed;font-size:13.5px;color:#4a3b43}
+.form-row label{font-weight:600}
+.form-row input[type=date]{border:1px solid #e9dde1;border-radius:10px;padding:8px 10px;background:#fff;color:#2f2733;font-size:14px}
+.num-wrap{display:flex;align-items:center;gap:6px;color:#9a8790;font-size:12.5px}
+.num-wrap input{width:64px;padding:8px 10px;border:1px solid #e9dde1;border-radius:10px;font-size:15px;text-align:center;color:#2f2733;background:#fff}
+.sheet-chips{margin-top:14px}
+.sheet-actions{margin-top:16px}
+.check-row{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#4a3b43;padding:12px 0 2px;font-weight:600}
+.check-row input{width:18px;height:18px;accent-color:#d8455f}
+.hr{border:0;border-top:1px solid #f2e8eb;margin:16px 0}
+.prose h4{font-size:13.5px;margin:18px 0 6px;color:#2f2733}
+.prose h4:first-child{margin-top:8px}
+.prose p{font-size:12.5px;color:#6b5a63;margin:0 0 8px;line-height:1.65}
+.prose b{color:#b23450}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-16px);z-index:60;max-width:calc(100% - 28px);display:flex;align-items:center;gap:12px;background:#2f2733;color:#fff;padding:10px 14px;border-radius:14px;font-size:12.5px;box-shadow:0 12px 30px rgba(40,20,30,.25);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{color:#ffb3c4;font-weight:800;white-space:nowrap}
+@media (max-width:360px){
+  .s-title{font-size:22px}
+  .stat-value{font-size:15px}
+  .cell{min-height:34px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div>
+      <div class="eyebrow">CYCLE · 周期小助手</div>
+      <div class="date-line" id="todayDate">—</div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnInfo" aria-label="使用说明">?</button>
+      <button class="icon-btn" id="btnSettings" aria-label="设置">⚙</button>
+    </div>
+  </header>
+
+  <section class="status-card" id="statusCard" aria-live="polite"></section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>日历</h2>
+      <div class="month-nav">
+        <button class="nav-btn" data-act="prev-month" aria-label="上个月">‹</button>
+        <span id="monthLabel">—</span>
+        <button class="nav-btn" data-act="next-month" aria-label="下个月">›</button>
+      </div>
+    </div>
+    <div class="weekdays">
+      <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+    </div>
+    <div class="grid" id="calGrid"></div>
+    <div class="legend">
+      <span><i class="sw rec"></i>经期（已记）</span>
+      <span><i class="sw pred"></i>预计经期</span>
+      <span><i class="sw fert"></i>易孕期</span>
+      <span><i class="sw ovu"></i>预计排卵</span>
+      <span><i class="sw today"></i>今天</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>今天的状态</h2>
+      <span class="save-state" id="logSaved"></span>
+    </div>
+    <div class="chips" id="todayChips"></div>
+    <textarea class="note" id="todayNote" rows="2" maxlength="2000" placeholder="记一句：她的状态、心情，或者你做了什么"></textarea>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>月经记录</h2>
+      <button class="ghost sm" data-act="open-add">＋ 补记</button>
+    </div>
+    <div id="periodList"></div>
+    <p class="hint">只记每次月经的第 1 天（见红那天），周期长度和排卵日会自动算。</p>
+  </section>
+
+  <footer class="foot">
+    预测只是统计估算，不能用于避孕。<br>数据只保存在这台设备的浏览器里，不会上传。
+  </footer>
+</div>
+
+<div class="mask" id="mask"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="详情"></div>
+<div class="toast" id="toast"></div>
+
+<noscript><p style="padding:24px;text-align:center">需要开启 JavaScript 才能使用这个工具。</p></noscript>
+
+<script>
+'use strict';
+
+/* ===== CORE_START ===== */
+var MS_DAY = 86400000;
+
+function pad2(n){ return String(n).padStart(2, '0'); }
+function isoOf(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function parseISO(s){ var p = String(s).split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+function utcOf(d){ if (typeof d === 'string') d = parseISO(d); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); }
+function dayDiff(a, b){ return Math.round((utcOf(b) - utcOf(a)) / MS_DAY); }
+function addDays(d, n){
+  if (typeof d === 'string') d = parseISO(d);
+  var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  x.setDate(x.getDate() + n);
+  return x;
+}
+function isoAdd(iso, n){ return isoOf(addDays(parseISO(iso), n)); }
+function clamp(n, lo, hi){ n = Number(n); if (!isFinite(n)) return lo; return Math.min(hi, Math.max(lo, n)); }
+function mean(arr){ return arr.reduce(function(a, b){ return a + b; }, 0) / arr.length; }
+
+function computeStats(periods, settings){
+  var valid = [];
+  (periods || []).forEach(function(p){
+    if (typeof p === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p)) valid.push(p);
+  });
+  var starts = Array.from(new Set(valid)).sort();
+  var diffs = [];
+  for (var i = 1; i < starts.length; i++){
+    var d = dayDiff(parseISO(starts[i - 1]), parseISO(starts[i]));
+    if (d >= 15 && d <= 60) diffs.push(d);
+  }
+  var recent = diffs.slice(-6);
+  var manual = !!(settings && settings.manualCycle);
+  var manualLen = Math.round(clamp((settings && settings.cycleLength) || 28, 18, 45));
+  var avg = 28;
+  if (manual) avg = manualLen;
+  else if (recent.length) avg = Math.round(mean(recent));
+  var avgAll = recent.length ? mean(recent) : avg;
+  var sd = 0;
+  if (recent.length > 1){
+    var total = 0;
+    recent.forEach(function(d){ total += Math.pow(d - avgAll, 2); });
+    sd = Math.sqrt(total / recent.length);
+  }
+  var confidence = 'low';
+  if (manual) confidence = 'manual';
+  else if (recent.length >= 3 && sd <= 2.5) confidence = 'high';
+  else if (recent.length >= 2 && sd <= 4) confidence = 'medium';
+  else if (recent.length >= 1) confidence = 'low';
+  if (!starts.length) confidence = 'none';
+  return { starts: starts, diffs: diffs, recent: recent, avg: avg, sd: sd, confidence: confidence, manual: manual };
+}
+
+function cycleStartsFor(model){
+  var out = model.starts.slice();
+  if (model.cycleStart){
+    var base = parseISO(model.cycleStart);
+    for (var k = 1; k <= 12; k++) out.push(isoOf(addDays(base, k * model.avg)));
+  }
+  return Array.from(new Set(out)).sort();
+}
+
+function cycleInfoForDate(iso, model){
+  var starts = cycleStartsFor(model);
+  var before = starts.filter(function(s){ return s <= iso; });
+  if (!before.length) return null;
+  var start = before[before.length - 1];
+  var day = dayDiff(parseISO(start), parseISO(iso)) + 1;
+  var ovu = isoAdd(start, model.avg - model.luteal);
+  var fStart = isoAdd(ovu, -5);
+  var fEnd = isoAdd(ovu, 1);
+  var next = isoAdd(start, model.avg);
+  var phase;
+  if (day <= model.pl) phase = 'menstrual';
+  else if (iso < fStart) phase = 'follicular';
+  else if (iso < ovu) phase = 'fertile';
+  else if (iso === ovu) phase = 'ovulation';
+  else if (iso <= fEnd) phase = 'fertile';
+  else if (day <= model.avg + 20) phase = 'luteal';
+  else phase = 'unknown';
+  return {
+    start: start, day: day, ovu: ovu, fStart: fStart, fEnd: fEnd, next: next,
+    phase: phase, toNext: dayDiff(parseISO(iso), parseISO(next))
+  };
+}
+
+function buildModel(state, todayISOStr){
+  var settings = Object.assign({ periodLength: 5, luteal: 14, manualCycle: false, cycleLength: 28 }, (state && state.settings) || {});
+  var stats = computeStats((state && state.periods) || [], settings);
+  var model = {
+    todayISO: todayISOStr,
+    avg: stats.avg,
+    pl: 5,
+    luteal: 14,
+    starts: stats.starts,
+    stats: stats,
+    status: 'none',
+    confidence: stats.confidence,
+    phase: 'none',
+    lateDays: 0
+  };
+  if (!stats.starts.length) return model;
+
+  var pl = Math.round(clamp(settings.periodLength, 1, 12));
+  var luteal = Math.round(clamp(settings.luteal, 8, 18));
+  luteal = Math.min(luteal, Math.max(8, stats.avg - pl - 2));
+  model.pl = pl;
+  model.luteal = luteal;
+
+  var past = stats.starts.filter(function(s){ return s <= todayISOStr; });
+  var lastStart = past.length ? past[past.length - 1] : stats.starts[0];
+  var nextFromLast = isoAdd(lastStart, stats.avg);
+  var lateDays = dayDiff(parseISO(nextFromLast), parseISO(todayISOStr));
+  var cycleStart = lastStart;
+
+  if (lateDays >= stats.avg){
+    var k = Math.floor(dayDiff(parseISO(lastStart), parseISO(todayISOStr)) / stats.avg);
+    cycleStart = isoAdd(lastStart, k * stats.avg);
+    model.status = 'gap';
+  } else if (lateDays > 0){
+    model.status = 'late';
+  } else {
+    model.status = 'normal';
+  }
+
+  model.lastStart = lastStart;
+  model.cycleStart = cycleStart;
+  model.lateDays = lateDays > 0 ? lateDays : 0;
+  model.nextStart = isoAdd(cycleStart, stats.avg);
+  model.dayOfCycle = dayDiff(parseISO(cycleStart), parseISO(todayISOStr)) + 1;
+  model.today = cycleInfoForDate(todayISOStr, model);
+  model.phase = model.today ? model.today.phase : 'none';
+  return model;
+}
+
+function buildMarks(model, todayISOStr){
+  var marks = new Map();
+  if (!model.starts || !model.starts.length || !model.cycleStart) return marks;
+  model.starts.forEach(function(s){
+    for (var i = 0; i < model.pl; i++){
+      var iso = isoAdd(s, i);
+      if (iso <= todayISOStr) marks.set(iso, 'recorded');
+    }
+  });
+  for (var k = 0; k <= 4; k++){
+    (function(k){
+      var start = isoAdd(model.cycleStart, k * model.avg);
+      for (var i = 0; i < model.pl; i++){
+        var iso = isoAdd(start, i);
+        if (iso > todayISOStr && !marks.has(iso)) marks.set(iso, 'predicted');
+      }
+      var ovu = isoAdd(start, model.avg - model.luteal);
+      for (var j = -5; j <= 1; j++){
+        var d = isoAdd(ovu, j);
+        if (marks.get(d) === 'recorded' || marks.get(d) === 'predicted') continue;
+        if (d === ovu) marks.set(d, 'ovu');
+        else if (!marks.has(d) || marks.get(d) === 'fertile') marks.set(d, 'fertile');
+      }
+    })(k);
+  }
+  return marks;
+}
+/* ===== CORE_END ===== */
+
+var WEEK = '日一二三四五六';
+var STORAGE_KEY = 'cycle-tracker-v1';
+var SYMPTOMS = ['腹痛', '腰酸', '头痛', '乳房胀痛', '疲惫', '情绪低落', '易怒', '失眠', '食欲增加', '痘痘', '恶心', '便秘/腹泻'];
+
+var PHASES = {
+  menstrual: {
+    label: '月经期', icon: '🩸', color: '#d94f6c', soft: '#fbe7ec',
+    title: '月经期', sub: '身体在重启，先别安排硬仗',
+    feel: '可能腹痛、腰酸、乏力、怕冷，经量通常在第 2–3 天最多。',
+    tips: ['热水袋、暖宝宝、热饮提前备好', '别安排高强度活动，让她多睡一会儿', '主动分担家务，问一句「需要我做什么」比猜有用']
+  },
+  follicular: {
+    label: '卵泡期', icon: '🌱', color: '#2f9e8f', soft: '#e6f6f3',
+    title: '卵泡期', sub: '精力回升，通常是最舒服的几天',
+    feel: '体力、心情、皮肤状态通常都在变好。',
+    tips: ['适合约会、运动、出门走走', '想聊重要的事，这几天相对好沟通', '状态好不代表没烦恼，多听她说']
+  },
+  fertile: {
+    label: '易孕期', icon: '✨', color: '#cf8318', soft: '#fdf2e2',
+    title: '易孕期', sub: '受孕概率最高的几天',
+    feel: '白带增多、像蛋清，可能有一侧下腹轻微坠痛，性欲可能升高。',
+    tips: ['没有备孕计划：这几天务必用可靠避孕方式', '日历法不能避孕，别拿它赌', '在备孕：这几天隔天一次比较合适']
+  },
+  ovulation: {
+    label: '排卵日', icon: '✨', color: '#c97912', soft: '#fdf2e2',
+    title: '排卵日', sub: '卵子今天排出，受孕概率最高',
+    feel: '可能有一侧下腹短暂刺痛或坠胀，分泌物变多。',
+    tips: ['没有备孕计划：今天必须用可靠避孕方式', '排卵日前后 5 天都是易孕期', '在备孕：今天和明天都是好时机']
+  },
+  luteal: {
+    label: '黄体期', icon: '🌙', color: '#7a63c9', soft: '#f0ecfb',
+    title: '黄体期', sub: '经前阶段，PMS 可能找上门',
+    feel: '经前 3–7 天可能情绪波动、乳房胀痛、水肿、嘴馋、长痘。',
+    tips: ['少讲道理，多陪着；情绪不是冲你来的', '备点她爱吃的，别说「多喝热水」', '这几天别安排重大决定或严肃长谈']
+  },
+  late: {
+    label: '月经推迟', icon: '⏳', color: '#b0731f', soft: '#fdf0dc',
+    title: '月经推迟', sub: '预计的日期过了，还没来',
+    feel: '压力、熬夜、生病、旅行、体重变化都会让排卵推迟，月经也跟着推迟。',
+    tips: ['推迟 7 天以上：验孕或看医生，别互相猜', '日历预测本来就有误差，先别慌', '别催、别问「怎么还没来」，她会更焦虑']
+  },
+  gap: {
+    label: '记录缺口', icon: '📌', color: '#6f7683', soft: '#eff0f3',
+    title: '记录有缺口', sub: '距上次记录已经超过一个周期',
+    feel: '中间可能漏记了一次月经，现在的预测只能按平均值推算。',
+    tips: ['补记最近一次月经第 1 天，预测立刻变准', '记录 3 个周期以上，误差会明显变小', '只记第 1 天就够了，不用记结束日']
+  },
+  none: {
+    label: '开始使用', icon: '🌷', color: '#b06a7e', soft: '#fbeef1',
+    title: '还没有记录', sub: '先记下最近一次月经第 1 天',
+    feel: '',
+    tips: ['点「今天来了」或「补记日期」开始', '只知道上一次的日期也能用', '记录 3 个周期后预测会明显更准']
+  },
+  unknown: {
+    label: '暂无预测', icon: '·', color: '#6f7683', soft: '#eff0f3',
+    title: '暂无预测', sub: '这一天还无法估算周期位置',
+    feel: '',
+    tips: ['先记录一次月经第 1 天']
+  }
+};
+
+var MARK_LABELS = { recorded: '经期（已记录）', predicted: '预计经期', fertile: '易孕期', ovu: '预计排卵日' };
+
+/* ---------- 通用 ---------- */
+function $(sel, root){ return (root || document).querySelector(sel); }
+function escapeHtml(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+  });
+}
+function fmt(iso){ var d = parseISO(iso); return (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
+function fmtFull(iso){ var d = parseISO(iso); return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
+function fmtShort(iso){ var d = parseISO(iso); return (d.getMonth() + 1) + '.' + d.getDate(); }
+function todayISO(){ return isoOf(new Date()); }
+
+function normalizeState(raw){
+  var st = {
+    version: 1, periods: [], logs: {},
+    settings: { periodLength: 5, luteal: 14, manualCycle: false, cycleLength: 28 }
+  };
+  if (!raw || typeof raw !== 'object') return st;
+  var today = todayISO();
+  var list = Array.isArray(raw.periods) ? raw.periods : [];
+  list.forEach(function(p){
+    if (typeof p === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p) && p <= today) st.periods.push(p);
+  });
+  st.periods = Array.from(new Set(st.periods)).sort();
+  if (raw.logs && typeof raw.logs === 'object'){
+    Object.keys(raw.logs).forEach(function(k){
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+      var v = raw.logs[k];
+      if (!v || typeof v !== 'object') return;
+      var symptoms = Array.isArray(v.symptoms) ? v.symptoms.filter(function(x){ return typeof x === 'string'; }).slice(0, 20) : [];
+      var note = typeof v.note === 'string' ? v.note.slice(0, 2000) : '';
+      if (symptoms.length || note) st.logs[k] = { symptoms: symptoms, note: note };
+    });
+  }
+  if (raw.settings && typeof raw.settings === 'object'){
+    st.settings.periodLength = Math.round(clamp(raw.settings.periodLength || 5, 1, 12));
+    st.settings.luteal = Math.round(clamp(raw.settings.luteal || 14, 8, 18));
+    st.settings.manualCycle = !!raw.settings.manualCycle;
+    st.settings.cycleLength = Math.round(clamp(raw.settings.cycleLength || 28, 18, 45));
+  }
+  return st;
+}
+
+var store = loadStore();
+var view = { y: 0, m: 0 };
+var lastRenderedDay = '';
+
+function loadStore(){
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    return normalizeState(raw ? JSON.parse(raw) : null);
+  } catch (e){
+    return normalizeState(null);
+  }
+}
+function saveStore(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e){ /* 隐私模式等 */ }
+}
+
+/* ---------- 状态卡 ---------- */
+function confidenceText(model){
+  var st = model.stats;
+  var label = { high: '较高', medium: '一般', low: '较低', manual: '手动', none: '—' }[st.confidence] || '—';
+  var detail;
+  if (!model.starts.length) detail = '还没有记录';
+  else if (st.manual) detail = '周期长度手动设为 ' + model.avg + ' 天';
+  else if (!st.recent.length) detail = '只有 1 次记录，暂按 28 天估算';
+  else {
+    detail = '基于最近 ' + st.recent.length + ' 个周期 · 平均 ' + model.avg + ' 天';
+    if (st.sd >= 0.5) detail += ' · 波动 ±' + (Math.round(st.sd * 10) / 10) + ' 天';
+  }
+  return '预测置信度 ' + label + ' · ' + detail;
+}
+
+function timelineHTML(model){
+  var total = model.avg;
+  var pl = Math.min(model.pl, total);
+  var foll = Math.max(0, total - model.luteal - 5 - pl);
+  var fert = Math.max(0, Math.min(7, total - pl - foll));
+  var lute = Math.max(0, total - pl - foll - fert);
+  var segs = [
+    { n: pl, cls: 'seg-menstrual' },
+    { n: foll, cls: 'seg-follicular' },
+    { n: fert, cls: 'seg-fertile' },
+    { n: lute, cls: 'seg-luteal' }
+  ].filter(function(s){ return s.n > 0; });
+  var left = 0;
+  var bars = '';
+  segs.forEach(function(s, i){
+    bars += '<span class="tl-seg ' + s.cls + (i === 0 ? ' first' : '') + (i === segs.length - 1 ? ' last' : '') + '" style="left:' +
+      (left / total * 100).toFixed(2) + '%;width:' + (s.n / total * 100).toFixed(2) + '%"></span>';
+    left += s.n;
+  });
+  var pos = Math.max(0, Math.min(100, (model.dayOfCycle - 1) / total * 100));
+  return '<div class="timeline">' +
+    '<div class="tl-track">' + bars + '<span class="tl-today" style="left:' + pos.toFixed(2) + '%"></span></div>' +
+    '<div class="tl-legend"><span>' + fmt(model.cycleStart) + ' 开始</span><span>预计 ' + fmt(model.nextStart) + '</span></div>' +
+  '</div>';
+}
+
+function tipsHTML(list, title){
+  return '<div class="tips"><div class="tips-title">' + (title || '这几天你可以做') + '</div><ul>' +
+    list.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul></div>';
+}
+
+function renderStatus(model){
+  var card = $('#statusCard');
+  var t = model.todayISO;
+  var phaseKey = model.phase;
+  if (model.status === 'gap') phaseKey = 'gap';
+  else if (model.status === 'late' && phaseKey !== 'menstrual') phaseKey = 'late';
+  var meta = PHASES[phaseKey] || PHASES.unknown;
+  card.style.setProperty('--ph', meta.color);
+  card.style.setProperty('--ph-soft', meta.soft);
+
+  if (!model.starts.length){
+    card.innerHTML =
+      '<div class="s-head"><span class="phase-chip">🌷 开始使用</span></div>' +
+      '<h1 class="s-title">先记下最近一次月经第 1 天</h1>' +
+      '<p class="s-sub">知道上一次的日期就能开始，记录 3 个周期后预测会明显更准。</p>' +
+      '<div class="btn-row" style="margin-top:16px">' +
+        '<button class="primary" data-act="record-today">今天来了</button>' +
+        '<button class="ghost" data-act="open-add">补记日期</button>' +
+      '</div>' +
+      '<div class="tips"><div class="tips-title">怎么用</div><ul>' +
+        '<li>只记每次月经的第 1 天（见红那天）</li>' +
+        '<li>点日历任意一天，可以补记、写症状</li>' +
+        '<li>预测只是参考，她的感受比算法准</li>' +
+      '</ul></div>';
+    return;
+  }
+
+  var info = model.today || cycleInfoForDate(t, model);
+  var daysToNext = dayDiff(parseISO(t), parseISO(model.nextStart));
+  var dayChip = model.status === 'gap' ? '记录缺口' : '第 ' + (info ? info.day : model.dayOfCycle) + ' 天';
+  var nextText, banner = '', tipsTitle = '这几天你可以做';
+
+  if (model.status === 'late'){
+    nextText = '原本预计 ' + fmt(model.nextStart) + ' 来月经';
+    banner = '<div class="banner">⏳ 已推迟 <b>' + model.lateDays + '</b> 天。压力、熬夜、生病都会让周期波动，先别慌。</div>';
+    tipsTitle = '现在可以做';
+  } else if (model.status === 'gap'){
+    var since = dayDiff(parseISO(model.lastStart), parseISO(t));
+    nextText = '按平均周期推算，下次月经预计 ' + fmt(model.nextStart);
+    banner = '<div class="banner gray">📌 距上次记录已 ' + since + ' 天，中间可能漏记了。补记后预测会立刻变准。</div>';
+    tipsTitle = '建议';
+  } else {
+    nextText = '距离下次月经还有 <b>' + Math.max(0, daysToNext) + '</b> 天 · 预计 ' + fmt(model.nextStart);
+  }
+
+  var firstLabel = '距下次月经', firstValue = Math.max(0, daysToNext) + '<small> 天</small>';
+  if (model.status === 'late'){ firstLabel = '已推迟'; firstValue = model.lateDays + '<small> 天</small>'; }
+  if (model.status === 'gap'){
+    firstLabel = '距上次记录';
+    firstValue = dayDiff(parseISO(model.lastStart), parseISO(t)) + '<small> 天</small>';
+  }
+
+  var out = '';
+  out += '<div class="s-head"><span class="phase-chip">' + meta.icon + ' ' + meta.label + '</span><span class="day-chip">' + dayChip + '</span></div>';
+  out += '<h1 class="s-title">' + meta.title + '</h1>';
+  out += '<p class="s-sub">' + meta.sub + '</p>';
+  out += '<p class="s-count">' + nextText + '</p>';
+  out += banner;
+  out += timelineHTML(model);
+  out += '<div class="stat-row">' +
+    '<div class="stat"><div class="stat-label">' + firstLabel + '</div><div class="stat-value">' + firstValue + '</div></div>' +
+    '<div class="stat"><div class="stat-label">预计排卵日</div><div class="stat-value">' + (info ? fmtShort(info.ovu) : '—') + '</div></div>' +
+    '<div class="stat"><div class="stat-label">平均周期</div><div class="stat-value">' + model.avg + '<small> 天</small></div></div>' +
+  '</div>';
+  if (meta.feel) out += '<p class="s-feel">可能的状态：' + meta.feel + '</p>';
+  out += tipsHTML(meta.tips, tipsTitle);
+  out += '<p class="foot-note">' + confidenceText(model) + '</p>';
+  card.innerHTML = out;
+}
+
+/* ---------- 日历 ---------- */
+function renderCalendar(model){
+  var t = todayISO();
+  var marks = buildMarks(model, t);
+  var label = $('#monthLabel');
+  if (label) label.textContent = view.y + '年' + (view.m + 1) + '月';
+  var first = new Date(view.y, view.m, 1);
+  var pad = first.getDay();
+  var daysInMonth = new Date(view.y, view.m + 1, 0).getDate();
+  var weeks = Math.ceil((pad + daysInMonth) / 7);
+  var html = '';
+  for (var i = 0; i < weeks * 7; i++){
+    var d = new Date(view.y, view.m, 1 - pad + i);
+    var iso = isoOf(d);
+    var out = d.getMonth() !== view.m;
+    var mark = marks.get(iso) || '';
+    var cls = ['cell'];
+    if (out) cls.push('out');
+    if (mark) cls.push(mark);
+    if (iso === t) cls.push('today');
+    var aria = fmtFull(iso) + (mark ? ' · ' + MARK_LABELS[mark] : '') + (iso === t ? ' · 今天' : '');
+    html += '<button type="button" class="' + cls.join(' ') + '" data-act="open-day" data-iso="' + iso + '" aria-label="' + aria + '">' +
+      '<span class="num">' + d.getDate() + '</span>' +
+      (iso === t ? '<span class="dot"></span>' : '') +
+    '</button>';
+  }
+  var grid = $('#calGrid');
+  if (grid) grid.innerHTML = html;
+}
+
+/* ---------- 今日记录 ---------- */
+function chipsHTML(selected, iso){
+  var set = new Set(selected || []);
+  return SYMPTOMS.map(function(s){
+    return '<button type="button" class="chip' + (set.has(s) ? ' on' : '') + '" data-sym="' + s + '" data-iso="' + iso + '">' + s + '</button>';
+  }).join('');
+}
+
+function getLog(iso){
+  if (!store.logs[iso]) store.logs[iso] = { symptoms: [], note: '' };
+  return store.logs[iso];
+}
+function cleanupLog(iso){
+  var log = store.logs[iso];
+  if (log && !log.symptoms.length && !(log.note && log.note.trim())) delete store.logs[iso];
+}
+function toggleLogSymptom(iso, sym){
+  var log = getLog(iso);
+  var i = log.symptoms.indexOf(sym);
+  if (i >= 0) log.symptoms.splice(i, 1);
+  else log.symptoms.push(sym);
+  cleanupLog(iso);
+  saveStore();
+}
+function setLogNote(iso, text){
+  var log = getLog(iso);
+  log.note = String(text || '').slice(0, 2000);
+  cleanupLog(iso);
+  saveStore();
+}
+
+var savedTimer = null;
+function flashSaved(){
+  var el = $('#logSaved');
+  if (!el) return;
+  el.textContent = '已保存';
+  clearTimeout(savedTimer);
+  savedTimer = setTimeout(function(){ el.textContent = ''; }, 1500);
+}
+
+function renderTodayLog(){
+  var t = todayISO();
+  var log = store.logs[t] || { symptoms: [], note: '' };
+  var box = $('#todayChips');
+  if (box) box.innerHTML = chipsHTML(log.symptoms, t);
+  var note = $('#todayNote');
+  if (note && document.activeElement !== note) note.value = log.note || '';
+}
+
+/* ---------- 记录列表 ---------- */
+function renderPeriods(){
+  var el = $('#periodList');
+  if (!el) return;
+  var sorted = store.periods.slice().sort();
+  if (!sorted.length){
+    el.innerHTML = '<p class="empty-line">还没有记录，点「＋ 补记」添加最近一次月经。</p>';
+    return;
+  }
+  var rows = [];
+  for (var i = sorted.length - 1; i >= 0 && rows.length < 8; i--){
+    var iso = sorted[i];
+    var len = i > 0 ? dayDiff(parseISO(sorted[i - 1]), parseISO(iso)) : null;
+    var meta;
+    if (len == null) meta = '首次记录';
+    else if (len >= 15 && len <= 60) meta = '周期 ' + len + ' 天';
+    else meta = '与上次间隔 ' + len + ' 天（不计入平均）';
+    rows.push('<div class="period-row"><div><div class="period-date">' + fmtFull(iso) + '</div>' +
+      '<div class="period-meta">' + meta + '</div></div>' +
+      '<button class="del" data-act="del-period" data-iso="' + iso + '" aria-label="删除 ' + iso + ' 的记录">✕</button></div>');
+  }
+  if (sorted.length > 8) rows.push('<p class="hint">只显示最近 8 条。</p>');
+  el.innerHTML = rows.join('');
+}
+
+/* ---------- 底部弹层 ---------- */
+function showSheet(html){
+  var sheet = $('#sheet');
+  sheet.innerHTML = html;
+  sheet.classList.add('open');
+  $('#mask').classList.add('open');
+  document.body.classList.add('sheet-open');
+  sheet.scrollTop = 0;
+}
+function closeSheet(){
+  var sheet = $('#sheet');
+  var sn = $('#sheetNote');
+  if (sn && sn.getAttribute('data-iso')) setLogNote(sn.getAttribute('data-iso'), sn.value);
+  sheet.classList.remove('open');
+  $('#mask').classList.remove('open');
+  document.body.classList.remove('sheet-open');
+  setTimeout(function(){
+    if (!sheet.classList.contains('open')) sheet.innerHTML = '';
+  }, 320);
+  renderTodayLog();
+}
+
+function openDaySheet(iso){
+  var today = todayISO();
+  if (iso > today) iso = today;
+  var model = buildModel(store, today);
+  var info = cycleInfoForDate(iso, model);
+  var isStart = store.periods.indexOf(iso) >= 0;
+  var log = store.logs[iso] || { symptoms: [], note: '' };
+  var d = parseISO(iso);
+  var meta = PHASES[info ? info.phase : 'unknown'] || PHASES.unknown;
+  var future = iso > today;
+  var head = fmtFull(iso) + ' · 周' + WEEK[d.getDay()];
+  var sub = info ? '周期第 ' + info.day + ' 天 · ' + meta.label : '还没有足够的记录';
+  var btnLabel = isStart ? '取消这一天的月经标记' : '标记为月经第 1 天';
+  var html = '<div class="sheet-head">' +
+      '<div><div class="sheet-date">' + head + '</div><div class="sheet-sub">' + sub + '</div></div>' +
+      '<button class="icon-btn" data-act="close-sheet" aria-label="关闭">✕</button>' +
+    '</div>' +
+    '<div class="form-row"><label for="sheetDate">换一天</label>' +
+      '<input type="date" id="sheetDate" value="' + iso + '" max="' + today + '"></div>' +
+    '<div class="chips sheet-chips">' + chipsHTML(log.symptoms, iso) + '</div>' +
+    '<textarea id="sheetNote" class="note" data-iso="' + iso + '" rows="3" maxlength="2000" placeholder="她的状态、心情，或者你做了什么…">' + escapeHtml(log.note || '') + '</textarea>' +
+    '<div class="sheet-actions"><button class="primary' + (future ? ' is-disabled' : '') + '" data-act="toggle-period" data-iso="' + iso + '"' + (future ? ' disabled' : '') + '>' + btnLabel + '</button></div>' +
+    '<p class="hint">' + (future ? '未来的日期不能记录。' : (isStart ? '这天是月经第 1 天。' : '按见红的第一天记录。')) + ' 改动会自动保存。</p>';
+
+  showSheet(html);
+
+  var di = $('#sheetDate');
+  if (di) di.addEventListener('change', function(){
+    var v = di.value;
+    if (v) openDaySheet(v > todayISO() ? todayISO() : v);
+  });
+  var noteEl = $('#sheetNote');
+  var timer = null;
+  if (noteEl) noteEl.addEventListener('input', function(){
+    clearTimeout(timer);
+    timer = setTimeout(function(){ setLogNote(iso, noteEl.value); flashSaved(); }, 300);
+  });
+}
+
+function openSettings(){
+  var s = store.settings;
+  showSheet(
+    '<div class="sheet-head">' +
+      '<div><div class="sheet-date">设置</div><div class="sheet-sub">影响预测的参数</div></div>' +
+      '<button class="icon-btn" data-act="close-sheet" aria-label="关闭">✕</button>' +
+    '</div>' +
+    '<div class="form-row"><label for="setPl">经期天数</label><div class="num-wrap"><input id="setPl" type="number" inputmode="numeric" min="1" max="12" value="' + s.periodLength + '"><span>天</span></div></div>' +
+    '<div class="form-row"><label for="setLu">黄体期长度</label><div class="num-wrap"><input id="setLu" type="number" inputmode="numeric" min="8" max="18" value="' + s.luteal + '"><span>天</span></div></div>' +
+    '<p class="hint">排卵日 = 下次月经预计日 − 黄体期。多数人是 12–16 天，不确定就保持 14。</p>' +
+    '<label class="check-row"><input type="checkbox" id="setManual"' + (s.manualCycle ? ' checked' : '') + '> 手动指定周期长度</label>' +
+    '<div class="form-row" id="manualRow"' + (s.manualCycle ? '' : ' hidden') + '><label for="setCl">周期长度</label><div class="num-wrap"><input id="setCl" type="number" inputmode="numeric" min="18" max="45" value="' + s.cycleLength + '"><span>天</span></div></div>' +
+    '<p class="hint">默认用最近几个周期的平均值，更贴合她的实际情况。</p>' +
+    '<hr class="hr">' +
+    '<div class="btn-row"><button class="ghost" data-act="export">导出备份</button><button class="ghost" data-act="import">导入备份</button><button class="ghost danger" data-act="reset">清空数据</button></div>' +
+    '<input type="file" id="importFile" accept=".json,application/json" hidden>' +
+    '<p class="hint">换手机、清缓存前先导出；导入会覆盖当前数据。</p>'
+  );
+
+  var pl = $('#setPl');
+  if (pl) pl.addEventListener('change', function(){
+    store.settings.periodLength = Math.round(clamp(pl.value, 1, 12));
+    pl.value = store.settings.periodLength;
+    saveStore(); renderAll();
+  });
+  var lu = $('#setLu');
+  if (lu) lu.addEventListener('change', function(){
+    store.settings.luteal = Math.round(clamp(lu.value, 8, 18));
+    lu.value = store.settings.luteal;
+    saveStore(); renderAll();
+  });
+  var manual = $('#setManual');
+  if (manual) manual.addEventListener('change', function(){
+    store.settings.manualCycle = manual.checked;
+    var row = $('#manualRow');
+    if (row) row.hidden = !manual.checked;
+    saveStore(); renderAll();
+  });
+  var cl = $('#setCl');
+  if (cl) cl.addEventListener('change', function(){
+    store.settings.cycleLength = Math.round(clamp(cl.value, 18, 45));
+    cl.value = store.settings.cycleLength;
+    saveStore(); renderAll();
+  });
+  var file = $('#importFile');
+  if (file) file.addEventListener('change', handleImport);
+}
+
+function openInfo(){
+  showSheet(
+    '<div class="sheet-head">' +
+      '<div><div class="sheet-date">说明</div><div class="sheet-sub">预测怎么来的，以及它的边界</div></div>' +
+      '<button class="icon-btn" data-act="close-sheet" aria-label="关闭">✕</button>' +
+    '</div>' +
+    '<div class="prose">' +
+      '<h4>每天 10 秒</h4>' +
+      '<p>打开就是今天的状态：周期第几天、哪个阶段、离下次月经还有几天。点日历上任意一天，可以补记月经、写症状和心情。</p>' +
+      '<h4>记录什么</h4>' +
+      '<p>只要记每次月经的<b>第 1 天</b>（见红那天）。经期几天、周期多长，都会自动算。</p>' +
+      '<h4>预测怎么算</h4>' +
+      '<p>周期长度 = 最近几个周期的平均值；下次月经 = 最近一次开始 + 平均周期；排卵日 = 下次月经预计日 − 黄体期（默认 14 天）；易孕期 = 排卵日前 5 天到后 1 天。</p>' +
+      '<h4>为什么会有误差</h4>' +
+      '<p>这是日历推算法，不是测量。压力、熬夜、生病、旅行、体重变化都可能让排卵推迟，周期就会跟着变。记录少于 3 个周期时，页面会标「置信度较低」。</p>' +
+      '<h4>不能用来避孕</h4>' +
+      '<p><b>日历法/安全期避孕失败率很高</b>，排卵预测误差可达数天。需要避孕请用避孕套、短效避孕药等可靠方式。这条比页面里所有预测都重要。</p>' +
+      '<h4>什么时候该看医生</h4>' +
+      '<p>推迟超过 7 天（尤其有性生活时）、经期超过 7 天、剧痛、大量出血、周期长期短于 21 天或长于 35 天，都建议就医，而不是继续猜。</p>' +
+      '<h4>隐私</h4>' +
+      '<p>数据只保存在这个浏览器的 localStorage 里，不会上传到任何服务器。清缓存、换浏览器会丢，请在设置里定期「导出备份」。</p>' +
+      '<h4>关于她</h4>' +
+      '<p>这是估算工具，不是监控。用之前最好和她说一声，她的感受永远比算法准。</p>' +
+    '</div>'
+  );
+}
+
+/* ---------- 操作 ---------- */
+function addPeriod(iso){
+  if (iso > todayISO()){ toast('不能记录未来的日期'); return; }
+  if (store.periods.indexOf(iso) >= 0){ toast('这天已经记过了'); return; }
+  var before = store.periods.slice();
+  store.periods.push(iso);
+  store.periods.sort();
+  saveStore();
+  renderAll();
+  toast('已记录 ' + fmt(iso) + ' 为月经第 1 天', function(){
+    store.periods = before;
+    saveStore();
+    renderAll();
+  });
+}
+function removePeriod(iso){
+  var before = store.periods.slice();
+  store.periods = store.periods.filter(function(p){ return p !== iso; });
+  saveStore();
+  renderAll();
+  toast('已删除 ' + fmt(iso) + ' 的记录', function(){
+    store.periods = before;
+    saveStore();
+    renderAll();
+  });
+}
+
+function shiftMonth(delta){
+  var d = new Date(view.y, view.m + delta, 1);
+  view = { y: d.getFullYear(), m: d.getMonth() };
+  var model = buildModel(store, todayISO());
+  renderCalendar(model);
+}
+
+var toastTimer = null;
+function toast(msg, undo){
+  var el = $('#toast');
+  if (!el) return;
+  el.innerHTML = '<span>' + escapeHtml(msg) + '</span>' + (undo ? '<button type="button" id="undoBtn">撤销</button>' : '');
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  if (undo){
+    var b = $('#undoBtn');
+    if (b) b.addEventListener('click', function(){
+      undo();
+      el.classList.remove('show');
+    });
+  }
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 4600);
+}
+
+function exportData(){
+  var payload = {
+    app: 'cycle-tracker',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    periods: store.periods,
+    logs: store.logs,
+    settings: store.settings
+  };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'cycle-backup-' + todayISO() + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+}
+
+function handleImport(e){
+  var file = e.target.files && e.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try {
+      var data = JSON.parse(String(reader.result));
+      if (!data || !Array.isArray(data.periods)) throw new Error('文件里没有月经记录');
+      if (!confirm('导入会覆盖现在的数据，继续？')) return;
+      store = normalizeState(data);
+      saveStore();
+      renderAll();
+      closeSheet();
+      toast('已导入 ' + store.periods.length + ' 条月经记录');
+    } catch (err){
+      alert('导入失败：' + (err && err.message ? err.message : '文件格式不对'));
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+function resetData(){
+  if (!confirm('清空所有月经记录和日志？建议先导出备份。')) return;
+  store = normalizeState(null);
+  saveStore();
+  renderAll();
+  closeSheet();
+  toast('已清空');
+}
+
+/* ---------- 总渲染 ---------- */
+function renderAll(){
+  var t = todayISO();
+  lastRenderedDay = t;
+  var model = buildModel(store, t);
+  var d = parseISO(t);
+  var dateLine = $('#todayDate');
+  if (dateLine) dateLine.textContent = (d.getMonth() + 1) + '月' + d.getDate() + '日 · 周' + WEEK[d.getDay()];
+  renderStatus(model);
+  renderCalendar(model);
+  renderTodayLog();
+  renderPeriods();
+}
+
+/* ---------- 事件 ---------- */
+function onClick(e){
+  var chip = e.target.closest('.chip[data-sym]');
+  if (chip){
+    var ciso = chip.getAttribute('data-iso');
+    var sym = chip.getAttribute('data-sym');
+    if (ciso && sym){
+      toggleLogSymptom(ciso, sym);
+      chip.classList.toggle('on');
+      flashSaved();
+    }
+    return;
+  }
+  var el = e.target.closest('[data-act]');
+  if (!el) return;
+  var act = el.getAttribute('data-act');
+  if (act === 'record-today') addPeriod(todayISO());
+  else if (act === 'open-add') openDaySheet(todayISO());
+  else if (act === 'open-day') openDaySheet(el.getAttribute('data-iso'));
+  else if (act === 'prev-month') shiftMonth(-1);
+  else if (act === 'next-month') shiftMonth(1);
+  else if (act === 'close-sheet') closeSheet();
+  else if (act === 'toggle-period'){
+    var iso = el.getAttribute('data-iso');
+    if (store.periods.indexOf(iso) >= 0) removePeriod(iso);
+    else addPeriod(iso);
+    openDaySheet(iso);
+  }
+  else if (act === 'del-period') removePeriod(el.getAttribute('data-iso'));
+  else if (act === 'export') exportData();
+  else if (act === 'import'){ var f = $('#importFile'); if (f) f.click(); }
+  else if (act === 'reset') resetData();
+}
+
+function init(){
+  var now = new Date();
+  view = { y: now.getFullYear(), m: now.getMonth() };
+  renderAll();
+
+  var mask = $('#mask');
+  if (mask) mask.addEventListener('click', closeSheet);
+  var btnSettings = $('#btnSettings');
+  if (btnSettings) btnSettings.addEventListener('click', openSettings);
+  var btnInfo = $('#btnInfo');
+  if (btnInfo) btnInfo.addEventListener('click', openInfo);
+
+  var todayNote = $('#todayNote');
+  var noteTimer = null;
+  if (todayNote) todayNote.addEventListener('input', function(){
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(function(){
+      setLogNote(todayISO(), todayNote.value);
+      flashSaved();
+    }, 350);
+  });
+
+  document.addEventListener('click', onClick);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeSheet();
+  });
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden && todayISO() !== lastRenderedDay) renderAll();
+  });
+}
+
+init();
+</script>
+</body>
+</html>
